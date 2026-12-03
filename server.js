@@ -10,9 +10,6 @@ const storage = createStorage();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-/* ---------- API ---------- */
-
-// 获取任务列表：?priority=全部|高|中|低，按创建时间倒序
 app.get('/api/tasks', async (req, res) => {
   try {
     const { priority } = req.query;
@@ -24,7 +21,6 @@ app.get('/api/tasks', async (req, res) => {
   }
 });
 
-// 新增任务
 app.post('/api/tasks', async (req, res) => {
   try {
     const { title, priority } = req.body || {};
@@ -42,7 +38,6 @@ app.post('/api/tasks', async (req, res) => {
   }
 });
 
-// 切换完成 / 未完成
 app.patch('/api/tasks/:id/toggle', async (req, res) => {
   try {
     const task = await storage.toggle(req.params.id);
@@ -56,7 +51,6 @@ app.patch('/api/tasks/:id/toggle', async (req, res) => {
   }
 });
 
-// 删除任务
 app.delete('/api/tasks/:id', async (req, res) => {
   try {
     await storage.remove(req.params.id);
@@ -70,7 +64,10 @@ app.delete('/api/tasks/:id', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`智能任务管理系统已启动：http://localhost:${PORT}`);
-});
-//（注：内容由AI生成）
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`智能任务管理系统已启动：http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
