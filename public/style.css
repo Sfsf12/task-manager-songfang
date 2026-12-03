@@ -1,0 +1,253 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --text: #1f2937;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --primary: #4f6ef7;
+  --primary-hover: #3d5be0;
+  --danger: #ef4444;
+  --high: #e5484d;
+  --high-bg: #ffecec;
+  --mid: #d97706;
+  --mid-bg: #fff4e0;
+  --low: #2563eb;
+  --low-bg: #e8effe;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: linear-gradient(180deg, #eef1fb 0%, var(--bg) 280px);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 16px 60px;
+}
+
+/* 头部 */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.subtitle {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+}
+
+/* 添加表单 */
+.form-card {
+  padding: 18px;
+  margin-bottom: 18px;
+}
+.form {
+  display: flex;
+  gap: 10px;
+}
+.form input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form input[type="text"]:focus {
+  border-color: var(--primary);
+}
+.priority-select {
+  padding: 11px 10px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* 按钮 */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.05s;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-toggle {
+  background: #eef1fb;
+  color: var(--primary);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.btn-toggle:hover {
+  background: #e0e6fb;
+}
+.btn-toggle.done {
+  background: #e9f7ef;
+  color: #16a34a;
+}
+.btn-delete {
+  background: transparent;
+  color: var(--danger);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.btn-delete:hover {
+  background: #ffecec;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.filter-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.filter-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.count-tip {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 任务列表 */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.task-item {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.task-main {
+  flex: 1;
+  min-width: 0;
+}
+.task-title {
+  font-size: 16px;
+  word-break: break-word;
+}
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.high {
+  color: var(--high);
+  background: var(--high-bg);
+}
+.badge.mid {
+  color: var(--mid);
+  background: var(--mid-bg);
+}
+.badge.low {
+  color: var(--low);
+  background: var(--low-bg);
+}
+.status-done {
+  color: #16a34a;
+}
+.status-todo {
+  color: var(--text-muted);
+}
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 48px 0;
+  font-size: 15px;
+}
+
+@media (max-width: 520px) {
+  .form {
+    flex-direction: column;
+  }
+  .task-item {
+    flex-wrap: wrap;
+  }
+  .task-actions {
+    margin-left: auto;
+  }
+}
+/* （注：内容由AI生成） */

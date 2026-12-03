@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能任务管理系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>智能任务管理系统</h1>
+      <p class="subtitle">高效记录、分清主次，专注把事情做完</p>
+    </header>
+
+    <!-- 添加任务 -->
+    <section class="card form-card">
+      <form id="task-form" class="form">
+        <input
+          id="task-title"
+          type="text"
+          placeholder="输入任务内容，例如：完成季度项目汇报"
+          autocomplete="off"
+          maxlength="200"
+          required
+        />
+        <select id="task-priority" class="priority-select">
+          <option value="高">高优先级</option>
+          <option value="中" selected>中优先级</option>
+          <option value="低">低优先级</option>
+        </select>
+        <button type="submit" class="btn btn-primary">添加任务</button>
+      </form>
+    </section>
+
+    <!-- 优先级筛选 -->
+    <section class="filter-bar" id="filter-bar">
+      <button class="filter-chip active" data-priority="全部">全部</button>
+      <button class="filter-chip" data-priority="高">高</button>
+      <button class="filter-chip" data-priority="中">中</button>
+      <button class="filter-chip" data-priority="低">低</button>
+      <span class="count-tip" id="count-tip"></span>
+    </section>
+
+    <!-- 任务列表 -->
+    <section class="task-list" id="task-list">
+      <div class="empty-state" id="empty-state">暂无任务，先添加一条吧</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
